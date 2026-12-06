@@ -1,18 +1,16 @@
 -- Write your SQLite query below
-SELECT 
-    route_id 
-FROM 
-(
-SELECT 
-    route_id,
-    MIN(stop_no) AS first_stop,
-    MAX(stop_no) AS last_stop,
-    city
-FROM 
-    Stops 
-GROUP BY 
-    route_id
-HAVING 
-    city = 'Mumbai'
-) AS t
 
+SELECT 
+    DISTINCT(rt.route_id)
+FROM 
+    Stops as rt 
+JOIN 
+    Stops as st 
+ON 
+    rt.route_id = st.route_id
+WHERE 
+    st.stop_no > rt.stop_no 
+        AND 
+    rt.city = 'Pune'
+        AND 
+    st.city = 'Mumbai'
