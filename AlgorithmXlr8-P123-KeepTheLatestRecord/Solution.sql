@@ -16,4 +16,6 @@ FROM
     Contacts
 ) AS t 
 WHERE 
-    rnk = 1 ;
+    rnk = 1
+ORDER BY 
+    email;
